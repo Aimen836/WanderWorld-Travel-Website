@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captured Moments Gallery – WanderWorld</title>
+  <meta name="description" content="Browse WanderWorld's curated travel moments, global landscapes, and premium tour destinations in high definition." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html" class="active-link">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <a href="destinations.html" class="btn nav-cta-btn">Book Now</a>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html" class="active-link">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-nav-footer">
+      <a href="destinations.html" class="btn btn-primary" style="text-align:center;">Explore Tours</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 100px;">
+    <!-- Gallery Hero Section -->
+    <section class="gallery-hero">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-label">Captured Memories</span>
+          <h1 class="section-title">WanderWorld Photo Gallery</h1>
+          <p class="section-sub">
+            Explore breathtaking moments captured by our professional guides and travelers across global mountains, serene beaches, and historic landmarks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-content-sec">
+      <div class="container">
+        
+        <!-- Filter Controls -->
+        <div class="gallery-filters reveal">
+          <button class="filter-pill active" data-filter="all">All Moments</button>
+          <button class="filter-pill" data-filter="mountain">Mountains</button>
+          <button class="filter-pill" data-filter="beach">Beaches &amp; Lakes</button>
+          <button class="filter-pill" data-filter="cultural">Cultural</button>
+          <button class="filter-pill" data-filter="wildlife">Wildlife</button>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+          
+          <!-- Image 1 - Mountain -->
+          <div class="gallery-card reveal" data-category="mountain" data-title="Swiss Alpine Majesty" data-location="Zermatt, Switzerland" data-camera="Sony A7R V · 24-70mm · f/4.0 · 1/250s · ISO 100" data-src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Swiss Alps Hiking" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Mountain</span>
+                  <h3>Swiss Alpine Majesty</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Zermatt, Switzerland</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 2 - Beach -->
+          <div class="gallery-card reveal" data-category="beach" data-title="Crystal Lagoon Reefs" data-location="Maafushi Reefs, Maldives" data-camera="Fujifilm X-T5 · 16mm · f/2.8 · 1/800s · ISO 160" data-src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt="Maldives Lagoon" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Beach</span>
+                  <h3>Crystal Lagoon Reefs</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Maldives</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 3 - Cultural -->
+          <div class="gallery-card reveal" data-category="cultural" data-title="Ancient Kyoto Shrine" data-location="Kyoto Temples, Japan" data-camera="Canon EOS R5 · 50mm · f/1.8 · 1/125s · ISO 400" data-src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80" alt="Buddhist Temple Kyoto" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Cultural</span>
+                  <h3>Ancient Kyoto Shrine</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Kyoto, Japan</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 4 - Cultural -->
+          <div class="gallery-card reveal" data-category="cultural" data-title="Venetian Waterways" data-location="Gondola rides, Italy" data-camera="Sony A7 IV · 35mm · f/2.0 · 1/500s · ISO 100" data-src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600&q=80" alt="Venice Canals Gondola" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Cultural</span>
+                  <h3>Venetian Waterways</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Venice, Italy</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 5 - Wildlife -->
+          <div class="gallery-card reveal" data-category="wildlife" data-title="Elephant Herd Crossing" data-location="Maasai Mara, Kenya" data-camera="Nikon Z9 · 400mm · f/4.5 · 1/1000s · ISO 320" data-src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="Kenya Wildlife Safari" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Wildlife</span>
+                  <h3>Elephant Herd Crossing</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Kenya</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 6 - Mountain -->
+          <div class="gallery-card reveal" data-category="mountain" data-title="Kachura Reflection" data-location="Skardu Valleys, Pakistan" data-camera="Sony A7R V · 24-70mm · f/5.6 · 1/160s · ISO 100" data-src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&q=80" alt="Kachura Lake Skardu" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Mountain</span>
+                  <h3>Kachura Reflection</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Skardu, Pakistan</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 7 - Beach -->
+          <div class="gallery-card reveal" data-category="beach" data-title="Tulum Coastline Escapes" data-location="Quintana Roo, Mexico" data-camera="Fujifilm X-T5 · 18mm · f/4.0 · 1/640s · ISO 200" data-src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Tulum Beach Mexico" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Beach</span>
+                  <h3>Tulum Coastline Escapes</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Tulum, Mexico</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 8 - Mountain -->
+          <div class="gallery-card reveal" data-category="mountain" data-title="Fuji Cherry Blossoms" data-location="Honshu, Japan" data-camera="Sony A7R III · 70-200mm · f/5.6 · 1/200s · ISO 100" data-src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Mount Fuji Japan" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Mountain</span>
+                  <h3>Fuji Cherry Blossoms</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Mount Fuji, Japan</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 9 - Wildlife -->
+          <div class="gallery-card reveal" data-category="wildlife" data-title="Lioness Hunting" data-location="Serengeti Plains, Tanzania" data-camera="Canon EOS-1D X Mark III · 600mm · f/4.0 · 1/1600s · ISO 400" data-src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80" alt="Serengeti Lioness" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Wildlife</span>
+                  <h3>Lioness Hunting</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Serengeti, Tanzania</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 10 - Cultural -->
+          <div class="gallery-card reveal" data-category="cultural" data-title="Taj Mahal Dawn" data-location="Agra, India" data-camera="Nikon Z7 II · 28-75mm · f/8.0 · 1/80s · ISO 64" data-src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80" alt="Taj Mahal" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Cultural</span>
+                  <h3>Taj Mahal Dawn</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Agra, India</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 11 - Beach -->
+          <div class="gallery-card reveal" data-category="beach" data-title="Kelingking Secret Cove" data-location="Nusa Penida, Bali" data-camera="Sony A7R V · 16-35mm · f/4.0 · 1/400s · ISO 100" data-src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Kelingking Beach Bali" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Beach</span>
+                  <h3>Kelingking Secret Cove</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Bali, Indonesia</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 12 - Wildlife -->
+          <div class="gallery-card reveal" data-category="wildlife" data-title="Scarlet Macaw Flight" data-location="Corcovado, Costa Rica" data-camera="Sony A1 · 300mm · f/2.8 · 1/2000s · ISO 500" data-src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6?w=1200&q=80">
+            <div class="gallery-card-img">
+              <img src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6?w=600&q=80" alt="Costa Rica Parrot" loading="lazy" />
+              <div class="gallery-card-overlay">
+                <div class="overlay-info">
+                  <span class="card-tag">Wildlife</span>
+                  <h3>Scarlet Macaw Flight</h3>
+                  <p><i data-lucide="map-pin" style="width:12px; display:inline;"></i> Costa Rica</p>
+                </div>
+                <div class="view-btn-wrap">
+                  <button class="view-btn" aria-label="Open fullscreen image"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" class="lightbox-overlay">
+      <button class="lightbox-close" aria-label="Close lightbox"><i data-lucide="x"></i></button>
+      
+      <button class="lightbox-arrow left" aria-label="Previous image"><i data-lucide="chevron-left"></i></button>
+      <button class="lightbox-arrow right" aria-label="Next image"><i data-lucide="chevron-right"></i></button>
+      
+      <div class="lightbox-container">
+        <div class="lightbox-image-box">
+          <img id="lightboxImg" src="" alt="Fullscreen view" />
+        </div>
+        
+        <div class="lightbox-details glass-panel">
+          <div class="lightbox-details-inner">
+            <span id="lightboxTag" class="card-tag">Mountain</span>
+            <h2 id="lightboxTitle">Swiss Alpine Majesty</h2>
+            <p class="lightbox-loc"><i data-lucide="map-pin" style="width:14px; display:inline; vertical-align:middle; margin-right:4px;"></i> <span id="lightboxLoc">Zermatt, Switzerland</span></p>
+            <div class="lightbox-divider"></div>
+            <div class="lightbox-specs">
+              <p class="specs-label"><i data-lucide="camera" style="width:14px; display:inline; vertical-align:middle; margin-right:4px;"></i> Camera settings</p>
+              <p id="lightboxCamera" class="specs-val">Sony A7R V · 24-70mm · f/4.0 · 1/250s · ISO 100</p>
+            </div>
+          </div>
+          <a id="lightboxDownload" href="" download target="_blank" class="btn btn-primary btn-download-img">
+            <i data-lucide="download"></i> Download HD
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages will load dynamically -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="gallery.js" defer></script>
+
+</body>
+</html>

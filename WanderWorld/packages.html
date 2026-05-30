@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Packages &amp; Planner – WanderWorld</title>
+  <meta name="description" content="Customize your travel plans, compare standard and luxury tiers, and build a live holiday quote with WanderWorld." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="packages.css" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <!-- add more pics in it-->
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html" class="active-link">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <a href="destinations.html" class="btn nav-cta-btn">Book Now</a>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html" class="active-link">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-nav-footer">
+      <a href="destinations.html" class="btn btn-primary" style="text-align:center;">Explore Tours</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 100px;">
+    <!-- Hero / Title -->
+    <section class="packages-hero">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-label">Tailored Journeys</span>
+          <h1 class="section-title">Tour Tiers &amp; Customizer</h1>
+          <p class="section-sub">
+            Whether you want a budget-friendly solo exploration or a high-end, fully chartered luxury flight and overwater villa getaway — configure your perfect trip with our interactive live quote customizer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Cards Grid -->
+    <section class="packages-grid-sec">
+      <div class="container">
+        <div class="grid-title reveal">
+          <h2>Our Popular Pre-Configured Bases</h2>
+          <p>Select a baseline package style below to load it directly into the interactive quote builder.</p>
+        </div>
+        
+        <div class="pkg-base-grid">
+          <!-- Family Card -->
+          <div class="pkg-base-card glass-panel reveal" data-pkg-id="family" data-base-price="1299" data-pkg-name="Family Journey">
+            <div class="pkg-base-badge">7 Nights</div>
+            <div class="pkg-base-icon"><i data-lucide="users"></i></div>
+            <h3>Family Journey</h3>
+            <p>Slow-travel itinerary with kid-friendly schedules, connected suites, and child-safe transports.</p>
+            <div class="pkg-base-price">$1,299 <span>/ person</span></div>
+            <button class="btn btn-select-base">Load Builder</button>
+          </div>
+
+          <!-- Honeymoon Card -->
+          <div class="pkg-base-card glass-panel featured reveal" data-pkg-id="honeymoon" data-base-price="2499" data-pkg-name="Honeymoon Special">
+            <div class="pkg-base-badge">10 Nights</div>
+            <div class="pkg-base-icon"><i data-lucide="heart"></i></div>
+            <h3>Honeymoon Special</h3>
+            <p>Private pool villas, sunset dinners, romantic spa procedures, and 24/7 private butler services.</p>
+            <div class="pkg-base-price">$2,499 <span>/ couple</span></div>
+            <button class="btn btn-select-base">Load Builder</button>
+          </div>
+
+          <!-- Adventure Card -->
+          <div class="pkg-base-card glass-panel reveal" data-pkg-id="adventure" data-base-price="999" data-pkg-name="Adventure Quest">
+            <div class="pkg-base-badge">8 Nights</div>
+            <div class="pkg-base-icon"><i data-lucide="mountain"></i></div>
+            <h3>Adventure Quest</h3>
+            <p>Glamping stays, high-altitude trekking, whitewater rafting, and certified mountain guidance.</p>
+            <div class="pkg-base-price">$999 <span>/ person</span></div>
+            <button class="btn btn-select-base">Load Builder</button>
+          </div>
+
+          <!-- Budget Explorer -->
+          <div class="pkg-base-card glass-panel reveal" data-pkg-id="budget" data-base-price="499" data-pkg-name="Budget Explorer">
+            <div class="pkg-base-badge">5 Nights</div>
+            <div class="pkg-base-icon"><i data-lucide="wallet"></i></div>
+            <h3>Budget Explorer</h3>
+            <p>Boutique hostel arrangements, public transit passes, community walking tours, and street food vouchers.</p>
+            <div class="pkg-base-price">$499 <span>/ person</span></div>
+            <button class="btn btn-select-base">Load Builder</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="packages-comparison">
+      <div class="container">
+        <div class="grid-title centered reveal">
+          <h2>Standard Tier vs. Luxury Plus</h2>
+          <p>Compare the distinct levels of services and amenities included in each tier level.</p>
+        </div>
+
+        <div class="comparison-table-wrap glass-panel reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Features &amp; Perks</th>
+                <th>Standard Tier</th>
+                <th class="lux-col-header">Luxury Plus Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Accommodation Rating</strong></td>
+                <td>3★ - 4★ Vetted Hotels</td>
+                <td class="lux-col">5★ Premium Resorts / Villas</td>
+              </tr>
+              <tr>
+                <td><strong>Private Airport Transfers</strong></td>
+                <td>Group Shuttle Bus</td>
+                <td class="lux-col">Private Chauffeur Sedan / SUV</td>
+              </tr>
+              <tr>
+                <td><strong>Daily Dining</strong></td>
+                <td>Breakfast Buffet Included</td>
+                <td class="lux-col">All Meals (Michelin Star partners)</td>
+              </tr>
+              <tr>
+                <td><strong>Sightseeing Tickets</strong></td>
+                <td>General Entry Queue</td>
+                <td class="lux-col">VIP Skip-The-Line Fastpasses</td>
+              </tr>
+              <tr>
+                <td><strong>Dedicated Assistance</strong></td>
+                <td>24/7 Whatsapp Hotline</td>
+                <td class="lux-col">Personal Holiday Concierge</td>
+              </tr>
+              <tr>
+                <td><strong>Travel Insurance cover</strong></td>
+                <td>Basic Medical ($15k max)</td>
+                <td class="lux-col">Full Premium Cover &amp; Cancel-Anytime</td>
+              </tr>
+              <tr>
+                <td><strong>Adventure Gear Rentals</strong></td>
+                <td>Standard rate rental (10% off)</td>
+                <td class="lux-col">Completely Free Premium Rentals</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Customizer Form -->
+    <section class="packages-customizer" id="customizerSection">
+      <div class="container">
+        <div class="customizer-layout">
+          
+          <!-- Customizer Form Panel -->
+          <div class="customizer-form-wrap glass-panel reveal-left">
+            <h2><i data-lucide="sparkles"></i> Customize Your Travel Quote</h2>
+            <p>Select your base package style, tweak the traveler counts, add premium optional features, and watch your price update live.</p>
+            
+            <form id="customizerForm" onsubmit="event.preventDefault(); submitCustomQuote();">
+              <!-- Base package select -->
+              <div class="customizer-field">
+                <label for="customBasePkg">Baseline Package Style</label>
+                <select id="customBasePkg" onchange="updateQuoteCalculation()" required>
+                  <option value="family" data-price="1299">Family Journey ($1,299 / person)</option>
+                  <option value="honeymoon" data-price="2499" selected>Honeymoon Special ($2,499 / couple)</option>
+                  <option value="adventure" data-price="999">Adventure Quest ($999 / person)</option>
+                  <option value="budget" data-price="499">Budget Explorer ($499 / person)</option>
+                </select>
+              </div>
+
+              <!-- Travelers count -->
+              <div class="customizer-field">
+                <label for="customTravelers">Number of Travelers</label>
+                <input type="number" id="customTravelers" min="1" max="20" value="2" oninput="updateQuoteCalculation()" required />
+              </div>
+
+              <!-- Date Picker -->
+              <div class="customizer-field">
+                <label for="customDate">Target Travel Date</label>
+                <input type="date" id="customDate" required />
+              </div>
+
+              <!-- Addon Options Checkboxes -->
+              <div class="customizer-addons">
+                <h3>Select Optional Upgrades</h3>
+                
+                <div class="addon-row">
+                  <input type="checkbox" id="addonFlight" value="250" onchange="updateQuoteCalculation()" />
+                  <label for="addonFlight">
+                    <span class="addon-name">Roundtrip Flights Premium</span>
+                    <span class="addon-subprice">+$250 per traveler</span>
+                  </label>
+                </div>
+
+                <div class="addon-row">
+                  <input type="checkbox" id="addonHotel" value="150" onchange="updateQuoteCalculation()" />
+                  <label for="addonHotel">
+                    <span class="addon-name">5★ Hotel / Overwater Villa Upgrade</span>
+                    <span class="addon-subprice">+$150 per traveler</span>
+                  </label>
+                </div>
+
+                <div class="addon-row">
+                  <input type="checkbox" id="addonInsurance" value="45" onchange="updateQuoteCalculation()" />
+                  <label for="addonInsurance">
+                    <span class="addon-name">Premium Travel Cancellation Insurance</span>
+                    <span class="addon-subprice">+$45 per traveler</span>
+                  </label>
+                </div>
+
+                <div class="addon-row">
+                  <input type="checkbox" id="addonMeals" value="80" onchange="updateQuoteCalculation()" />
+                  <label for="addonMeals">
+                    <span class="addon-name">Full Board Gourmet Meals</span>
+                    <span class="addon-subprice">+$80 per traveler</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- User Information Form -->
+              <div class="customizer-contact-info">
+                <h3>Contact &amp; Delivery</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="quoteName">Full Name</label>
+                    <input type="text" id="quoteName" placeholder="Johnathan Doe" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="quoteEmail">Email Address</label>
+                    <input type="email" id="quoteEmail" placeholder="doe@example.com" required />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit-quote">
+                Request Custom Quote <i data-lucide="send" style="width:16px;"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Quote Breakdown Live Widget -->
+          <div class="quote-widget-wrap reveal-right">
+            <div class="quote-widget-sticky glass-panel">
+              <span class="widget-label">Live Estimate</span>
+              <h3>Wanderlust Quote Card</h3>
+              <div class="widget-divider"></div>
+              
+              <div class="widget-summary">
+                <div class="sum-row">
+                  <span>Base Package:</span>
+                  <span id="sumBasePkgName">Honeymoon Special</span>
+                </div>
+                <div class="sum-row">
+                  <span>Price Rate:</span>
+                  <span id="sumBasePrice">$2,499</span>
+                </div>
+                <div class="sum-row">
+                  <span>Travelers Count:</span>
+                  <span id="sumCount">2 People</span>
+                </div>
+                
+                <div class="widget-divider"></div>
+                <div class="sum-addons-list" id="sumAddonsList">
+                  <!-- Addons listed dynamically -->
+                </div>
+                <div class="widget-divider"></div>
+                
+                <div class="sum-row grand-total">
+                  <span>Estimated Total:</span>
+                  <span id="sumGrandTotal">$2,499</span>
+                </div>
+              </div>
+
+              <div class="widget-disclaimer">
+                <i data-lucide="info" style="width:12px; flex-shrink:0;"></i>
+                <span>This quote is a live client-side simulation. Final fares may adjust slightly depending on flight seat availabilities.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MODAL: QUOTE SUCCESS OVERLAY
+       ========================================== -->
+  <div id="quoteSuccessModal" class="modal-overlay">
+    <div class="modal-content quote-success-content">
+      <button class="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
+      <div class="success-icon"><i data-lucide="check-circle" style="width:48px; height:48px; color:var(--color-success)"></i></div>
+      <h2>Quote Proposal Generated!</h2>
+      <p>Thank you for using our interactive customizer. A customized travel proposal has been built and simulated successfully.</p>
+      
+      <div class="proposal-ticket glass-panel">
+        <div class="prop-row">
+          <span>Quote Reference:</span>
+          <strong id="ticketRef" style="color:var(--color-accent)">WW-QT-84291</strong>
+        </div>
+        <div class="prop-row">
+          <span>Lead Passenger:</span>
+          <strong id="ticketName">Johnathan Doe</strong>
+        </div>
+        <div class="prop-row">
+          <span>Target Departure:</span>
+          <strong id="ticketDate">2026-06-15</strong>
+        </div>
+        <div class="prop-row">
+          <span>Total Travelers:</span>
+          <strong id="ticketTravelers">2 People</strong>
+        </div>
+        <div class="prop-row total">
+          <span>Amount Estimated:</span>
+          <strong id="ticketPrice">$3,138</strong>
+        </div>
+      </div>
+      
+      <p style="font-size:0.8rem; color:var(--text-muted);">
+        A simulated copy of this proposal itinerary has been saved to your browser console logs and local console cache. Present this reference to lock in your discount.
+      </p>
+      <div style="text-align:center; margin-top:20px;">
+        <button onclick="document.getElementById('quoteSuccessModal').classList.remove('open')" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       FLOATING AI CHATBOT ASSISTANT
+       ========================================== -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages loaded dynamically -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="packages.js" defer></script>
+
+</body>
+</html>

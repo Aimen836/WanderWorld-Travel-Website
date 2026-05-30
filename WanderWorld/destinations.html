@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations Explorer – WanderWorld Tours</title>
+  <meta name="description" content="Search, filter, and discover detailed tour itineraries and book luxury travel packages instantly with WanderWorld." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="destinations.css" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+ 
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <button onclick="openDashboardModal()" class="btn nav-cta-btn">My Dashboard</button>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-nav-footer">
+      <button onclick="openDashboardModal()" class="btn btn-primary" style="text-align:center;">My Dashboard</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       EXPLORER INTERFACE
+       ========================================== -->
+  <main id="dest-explorer">
+    <div class="container">
+      
+      <!-- Explorer Title Header -->
+      <div class="section-header reveal" style="margin-bottom: 40px;">
+        <span class="section-label">Find Your Next Adventure</span>
+        <h1 class="section-title">Browse Our Destinations</h1>
+        <p class="section-sub">
+          Use the filters on the left to narrow down your budget, preferred terrain, and quality ratings. Click details to view full daily itineraries.
+        </p>
+      </div>
+
+      <div class="explorer-grid">
+        
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar glass-panel reveal-left">
+          <h3 class="filter-title">
+            <i data-lucide="sliders-horizontal" style="width:18px;"></i> Filters
+          </h3>
+          
+          <!-- Search input -->
+          <div class="filter-section">
+            <span class="filter-label">Keyword Search</span>
+            <div class="filter-search-box">
+              <input type="text" id="filterSearch" placeholder="Country, city, details..." aria-label="Keyword search" />
+              <i data-lucide="search"></i>
+            </div>
+          </div>
+          
+          <!-- Category Pills list -->
+          <div class="filter-section">
+            <span class="filter-label">Travel Environment</span>
+            <div class="pill-list">
+              <button class="pill-item active" data-cat="all">
+                All Environments <span class="pill-count">8</span>
+              </button>
+              <button class="pill-item" data-cat="beach">
+                Beach & Island <span class="pill-count">2</span>
+              </button>
+              <button class="pill-item" data-cat="mountain">
+                Mountain & Desert <span class="pill-count">3</span>
+              </button>
+              <button class="pill-item" data-cat="cultural">
+                Cultural & Historic <span class="pill-count">3</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Price slider -->
+          <div class="filter-section">
+            <span class="filter-label">Max Price (per person)</span>
+            <div class="slider-range-wrap">
+              <input type="range" id="priceRange" class="price-slider" min="300" max="2000" step="50" value="2000" aria-label="Max budget price range" />
+              <div class="slider-values">
+                <span>Min: $300</span>
+                <span id="priceRangeVal" style="color:var(--color-accent); font-weight:700;">$2,000</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Ratings select -->
+          <div class="filter-section">
+            <span class="filter-label">Minimum Rating</span>
+            <div class="star-filters">
+              <button class="star-filter-btn" data-rating="4.9">
+                <i data-lucide="star"></i> 4.9 Stars & Up
+              </button>
+              <button class="star-filter-btn" data-rating="4.8">
+                <i data-lucide="star"></i> 4.8 Stars & Up
+              </button>
+              <button class="star-filter-btn" data-rating="4.7">
+                <i data-lucide="star"></i> 4.7 Stars & Up
+              </button>
+            </div>
+          </div>
+          
+        </aside>
+
+        <!-- Main Cards Column -->
+        <section class="explorer-main">
+          
+          <!-- Results Headers -->
+          <div class="results-header reveal">
+            <span id="resultsCount" class="results-count">8 Destinations Found</span>
+            <button onclick="openDashboardModal()" class="results-dashboard-btn">
+              <i data-lucide="bookmark-check" style="width:16px;"></i> My Bookings Dashboard
+            </button>
+          </div>
+          
+          <!-- Dynamic Grid Container -->
+          <div id="destGrid" class="destinations-grid">
+            <!-- Loading dynamic items via destinations.js -->
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       DETAILS MODAL PANE
+       ========================================== -->
+  <div id="detailsModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
+      
+      <!-- Banner image -->
+      <div class="details-banner">
+        <img id="modalBanner" src="" alt="Destination banner" />
+        <div class="details-banner-overlay">
+          <div class="details-title-box">
+            <span id="modalCountry" class="details-country">France</span>
+            <h2 id="modalName" class="details-name">Paris Romantique</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal grids -->
+      <div class="modal-body">
+        
+        <!-- Left contents -->
+        <div class="details-left">
+          <p id="modalDesc" class="details-desc">
+            Explore detailed summaries, custom bookings options, and itineraries.
+          </p>
+          
+          <!-- Day accordions itinerary -->
+          <div class="itinerary-wrap">
+            <h3 class="itinerary-heading">Tour Itinerary</h3>
+            <div id="modalItinerary" class="itinerary-list">
+              <!-- Content loaded dynamically -->
+            </div>
+          </div>
+          
+          <!-- Inclusions checklist -->
+          <div class="inc-exc-grid">
+            <div class="inc-box">
+              <h3 class="inc-title"><i data-lucide="check-square" style="width:16px;"></i> Inclusions Checklist</h3>
+              <ul id="modalInclusions" class="inc-list">
+                <!-- Content loaded dynamically -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Checkout Pricing builder panel -->
+        <div class="details-booking-panel">
+          <div class="booking-panel-price-row">
+            <span class="booking-panel-label">Total Booking Price</span>
+            <span id="panelPrice" class="booking-panel-val">$0</span>
+          </div>
+
+          <div class="booking-panel-input">
+            <label for="panelTravelers">Number of Travelers</label>
+            <select id="panelTravelers" onchange="calculateTotalPrice()" aria-label="Travelers count selection">
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+              <option value="6">6+ Group (Special discount)</option>
+            </select>
+          </div>
+
+          <!-- Luxury addons toggles -->
+          <div class="addon-options">
+            <span class="addon-heading">Optional Luxury Upgrades</span>
+            
+            <div class="addon-card" data-addon-price="250" onclick="toggleAddon(this)">
+              <div class="addon-info">
+                <span class="addon-checkbox"><i data-lucide="check" style="width:10px;"></i></span>
+                <span class="addon-title">Include Roundtrip Flights</span>
+              </div>
+              <span class="addon-price">+$250 / pax</span>
+            </div>
+
+            <div class="addon-card" data-addon-price="150" onclick="toggleAddon(this)">
+              <div class="addon-info">
+                <span class="addon-checkbox"><i data-lucide="check" style="width:10px;"></i></span>
+                <span class="addon-title">Upgrade to 5★ Luxury Hotel</span>
+              </div>
+              <span class="addon-price">+$150 / pax</span>
+            </div>
+
+            <div class="addon-card" data-addon-price="80" onclick="toggleAddon(this)">
+              <div class="addon-info">
+                <span class="addon-checkbox"><i data-lucide="check" style="width:10px;"></i></span>
+                <span class="addon-title">Gourmet Meals Package</span>
+              </div>
+              <span class="addon-price">+$80 / pax</span>
+            </div>
+          </div>
+
+          <button onclick="openCheckoutModal()" class="btn btn-primary btn-book-now">
+            Book This Package &nbsp; <i data-lucide="chevron-right" style="width:16px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CHECKOUT MODAL
+       ========================================== -->
+  <div id="checkoutModal" class="modal-overlay">
+    <div class="modal-content checkout-modal-content">
+      <button class="modal-close" aria-label="Close checkout"><i data-lucide="x"></i></button>
+      
+      <div class="checkout-header">
+        <h3>Complete Your Booking</h3>
+      </div>
+      
+      <!-- Summaries -->
+      <div class="checkout-summary">
+        <div class="summary-row">
+          <span class="booking-panel-label">Selected Tour:</span>
+          <span id="summaryDest" style="font-weight:700;">Paris Romantique</span>
+        </div>
+        <div class="summary-row">
+          <span class="booking-panel-label">Guests Count:</span>
+          <span id="summaryGuests" style="font-weight:700;">2 People</span>
+        </div>
+        <div class="summary-row total">
+          <span>Amount Due:</span>
+          <span id="summaryPaid">$1,798</span>
+        </div>
+      </div>
+      
+      <div class="checkout-body">
+        <form id="checkoutForm">
+          <input type="hidden" id="cGuests" value="1" />
+          
+          <div class="form-group">
+            <label for="cName">Lead Passenger Name</label>
+            <input type="text" id="cName" placeholder="E.g. Johnathan Doe" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" placeholder="passenger@example.com" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="cDate">Departure Date</label>
+            <input type="date" id="cDate" required />
+          </div>
+
+          <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.4; margin-bottom: 20px;">
+            ⚠️ <em>By clicking confirm, you agree to our 72-hour cancellation refund policy. No real credit card values are requested for this simulation.</em>
+          </div>
+          
+          <button type="submit" class="btn btn-primary form-submit">
+            Confirm &amp; Generate Ticket &nbsp; <i data-lucide="ticket" style="width:16px;"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BOARDING PASS TICKET MODAL
+       ========================================== -->
+  <div id="ticketModal" class="modal-overlay">
+    <div class="modal-content ticket-modal-content">
+      <button class="modal-close" style="color:white;" aria-label="Close ticket"><i data-lucide="x"></i></button>
+      
+      <!-- printable ticket block -->
+      <div class="boarding-pass" id="printTicketSection">
+        
+        <div class="pass-header">
+          <span class="pass-logo"><i data-lucide="plane"></i> WanderWorld</span>
+          <span class="pass-heading">Simulated Travel Pass</span>
+        </div>
+        
+        <div class="pass-body">
+          <div class="pass-route">
+            <div class="pass-airport">
+              <span id="passFromCode" class="pass-airport-code">SFO</span>
+              <span id="passFromPort" class="pass-airport-name">San Francisco Intl</span>
+            </div>
+            
+            <div class="pass-route-plane">
+              <i data-lucide="plane-takeoff"></i>
+            </div>
+            
+            <div class="pass-airport" style="text-align: right;">
+              <span id="passToCode" class="pass-airport-code">CDG</span>
+              <span id="passToPort" class="pass-airport-name">Charles de Gaulle</span>
+            </div>
+          </div>
+
+          <div class="pass-details-grid">
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Passenger Name</span>
+              <span id="passName" class="pass-detail-val">Johnathan Doe</span>
+            </div>
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Confirmation ID</span>
+              <span id="passConfirm" class="pass-detail-val" style="color:var(--color-accent)">WW-48392-AX</span>
+            </div>
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Departure Date</span>
+              <span id="passDate" class="pass-detail-val">2026-06-15</span>
+            </div>
+            
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Flight</span>
+              <span id="passFlight" class="pass-detail-val">WW-482</span>
+            </div>
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Gate</span>
+              <span id="passGate" class="pass-detail-val">B14</span>
+            </div>
+            <div class="pass-detail-item">
+              <span class="pass-detail-label">Travelers Count</span>
+              <span id="passGuests" class="pass-detail-val">2 Pass</span>
+            </div>
+          </div>
+
+          <div class="pass-footer">
+            <div class="pass-disclaimer">
+              <h4>Total Price: <span id="passPrice" style="color:var(--color-accent); font-weight:800;">$1,798</span></h4>
+              <p>Please present this confirmation ticket at the virtual hotel desk and shuttle gates for scanning.</p>
+            </div>
+            
+            <div class="pass-qrcode-box">
+              <canvas id="passQRCanvas" class="pass-qrcode-img" width="90" height="90"></canvas>
+              <span id="passBarcodeVal" class="pass-barcode-num">WW-48392-AX</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action -->
+      <div style="text-align: center; margin-top: 24px;">
+        <button onclick="window.print()" class="btn btn-primary" style="background:#10b981; box-shadow:0 4px 15px rgba(16,185,129,0.3)">
+          <i data-lucide="printer"></i> Print Boarding Pass
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BOOKINGS DASHBOARD MODAL
+       ========================================== -->
+  <div id="dashboardModal" class="modal-overlay">
+    <div class="modal-content dashboard-modal-content">
+      <button class="modal-close" aria-label="Close dashboard"><i data-lucide="x"></i></button>
+      
+      <div class="dashboard-header">
+        <h3>My Bookings Dashboard</h3>
+      </div>
+      
+      <div class="dashboard-body">
+        <div class="bookings-table-wrap">
+          <table class="bookings-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Destination</th>
+                <th>Lead Guest</th>
+                <th>Travel Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardBookingsList">
+              <!-- Bookings rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       FLOATING AI CHATBOT ASSISTANT
+       ========================================== -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages loaded dynamically -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Specific CSS Styling overrides -->
+  <style>
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printTicketSection, #printTicketSection * {
+        visibility: visible;
+      }
+      #printTicketSection {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="destinations.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+/* ==========================================
+   WanderWorld – Packages Stylesheet
+   ========================================== */
+
+/* ---------- Hero banner ---------- */
+.packages-hero {
+  padding: 60px 0 30px;
+}
+
+.grid-title {
+  margin-bottom: 30px;
+}
+.grid-title h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+.grid-title p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+/* ---------- Pre-configured bases list ---------- */
+.pkg-base-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-bottom: 70px;
+}
+
+.pkg-base-card {
+  padding: 30px 24px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.pkg-base-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.pkg-base-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.pkg-base-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.pkg-base-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.pkg-base-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.pkg-base-price span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.btn-select-base {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.pkg-base-card:hover .btn-select-base {
+  background: var(--color-accent);
+  color: var(--text-white);
+  border-color: var(--color-accent);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+
+/* Featured card style overrides */
+.pkg-base-card.featured {
+  background: linear-gradient(135deg, var(--color-primary), #1e3a6e);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.pkg-base-card.featured h3,
+.pkg-base-card.featured .pkg-base-price {
+  color: #ffffff;
+}
+
+.pkg-base-card.featured p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pkg-base-card.featured .pkg-base-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.pkg-base-card.featured .pkg-base-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.pkg-base-card.featured .btn-select-base {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.pkg-base-card.featured:hover .btn-select-base {
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+/* ---------- Comparison Table ---------- */
+.packages-comparison {
+  padding: 20px 0 60px;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px;
+}
+
+.comparison-table th, 
+.comparison-table td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+.comparison-table th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table .lux-col-header {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.15));
+  color: var(--color-accent);
+  font-weight: 800;
+}
+
+.comparison-table .lux-col {
+  background: rgba(249, 115, 22, 0.02);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .comparison-table .lux-col {
+  background: rgba(249, 115, 22, 0.05);
+}
+
+/* ---------- Customizer Section ---------- */
+.packages-customizer {
+  padding: 60px 0 100px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.customizer-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.customizer-form-wrap {
+  padding: 40px;
+  border-radius: var(--radius-lg);
+}
+
+.customizer-form-wrap h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customizer-form-wrap p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.customizer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.customizer-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.customizer-field select,
+.customizer-field input[type="number"],
+.customizer-field input[type="date"],
+.customizer-contact-info input {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.customizer-field select:focus,
+.customizer-field input:focus,
+.customizer-contact-info input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* Addon rows style */
+.customizer-addons {
+  margin: 35px 0;
+  border-top: 1px solid var(--border-color);
+  padding-top: 25px;
+}
+
+.customizer-addons h3,
+.customizer-contact-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.addon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.addon-row:hover {
+  border-color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+.addon-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.addon-row label {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.addon-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.addon-subprice {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* User details */
+.customizer-contact-info {
+  border-top: 1px solid var(--border-color);
+  padding-top: 25px;
+  margin-bottom: 30px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn-submit-quote {
+  width: 100%;
+  padding: 16px;
+}
+
+/* ---------- Quote Estimate card widget ---------- */
+.quote-widget-sticky {
+  position: sticky;
+  top: 110px;
+  padding: 35px 30px;
+  border-radius: var(--radius-lg);
+}
+
+.widget-label {
+  display: inline-block;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+
+.quote-widget-sticky h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.widget-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 20px 0;
+}
+
+.widget-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.sum-row span:last-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sum-addons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sum-addon-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sum-addon-item span:last-child {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.sum-row.grand-total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.sum-row.grand-total span:last-child {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.widget-disclaimer {
+  display: flex;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 25px;
+}
+
+/* ---------- Success Modal details ---------- */
+.quote-success-content {
+  text-align: center;
+  max-width: 480px;
+}
+
+.success-icon {
+  margin-bottom: 15px;
+}
+
+.quote-success-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.quote-success-content p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.proposal-ticket {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prop-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.prop-row total {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .customizer-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .quote-widget-sticky {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .customizer-form-wrap {
+    padding: 24px;
+  }
+  .comparison-table th, 
+  .comparison-table td {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+}

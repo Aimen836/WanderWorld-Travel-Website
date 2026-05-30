@@ -1,0 +1,1046 @@
+/* ==========================================
+   WanderWorld – Destinations Explorer CSS
+   ========================================== */
+
+/* Layout structure */
+#dest-explorer {
+  padding: 120px 0 80px;
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Sidebar Filters */
+.filter-sidebar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.filter-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.filter-section:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Search bar */
+.filter-search-box {
+  position: relative;
+}
+
+.filter-search-box input {
+  width: 100%;
+  padding: 12px 36px 12px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  font-size: 0.9rem;
+}
+
+.filter-search-box input:focus {
+  border-color: var(--color-accent);
+}
+
+.filter-search-box svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  width: 16px;
+  height: 16px;
+}
+
+/* Pill Selectors */
+.pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pill-item {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pill-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.pill-item.active {
+  background: var(--color-accent);
+  color: var(--text-white);
+  border-color: var(--color-accent);
+}
+
+.pill-count {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+.pill-item.active .pill-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+}
+
+/* Price Slider Range */
+.slider-range-wrap {
+  margin-top: 10px;
+}
+
+.price-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.slider-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Rating filter */
+.star-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.star-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  width: 100%;
+  transition: var(--transition-fast);
+}
+
+.star-filter-btn:hover {
+  background: var(--bg-tertiary);
+}
+
+.star-filter-btn.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(249, 115, 22, 0.05);
+}
+
+.star-filter-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Destinations Main Content */
+.explorer-main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 14px;
+}
+
+.results-count {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.results-dashboard-btn {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(249, 115, 22, 0.08);
+}
+.results-dashboard-btn:hover {
+  background: var(--color-accent);
+  color: var(--text-white);
+}
+
+/* Cards Grid */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.destinations-grid .dest-card {
+  height: 400px;
+}
+
+.dest-details-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-white);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  margin-top: 14px;
+  transition: var(--transition-fast);
+}
+
+.dest-card:hover .dest-details-btn {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-color);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--text-muted);
+  margin: 0 auto 16px;
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   MODALS LAYOUT
+   ========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-content {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  max-width: 860px;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-overlay.open .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(9, 13, 22, 0.05);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: var(--transition-fast);
+}
+[data-theme="dark"] .modal-close {
+  background: rgba(255, 255, 255, 0.05);
+}
+.modal-close:hover {
+  background: var(--color-error);
+  color: var(--text-white);
+  transform: rotate(90deg);
+}
+
+/* Details Modal Banner */
+.details-banner {
+  height: 300px;
+  position: relative;
+}
+
+.details-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-primary) 0%, rgba(9, 13, 22, 0.3) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 36px;
+}
+
+.details-title-box {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .details-title-box {
+  color: var(--text-white);
+}
+
+.details-country {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  margin-bottom: 6px;
+}
+
+.details-name {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* Modal Body Layout */
+.modal-body {
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 36px;
+}
+
+.details-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+/* Accordion Itinerary */
+.itinerary-wrap {
+  margin-bottom: 28px;
+}
+
+.itinerary-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.day-header {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.day-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.day-icon {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+}
+.day-card.open .day-icon {
+  transform: rotate(180deg);
+}
+
+.day-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+.day-card.open .day-body {
+  max-height: 200px;
+}
+
+.day-content {
+  padding: 0 18px 18px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+}
+
+/* Inclusions List */
+.inc-exc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.inc-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.inc-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-success);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inc-list li {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.inc-list li:last-child { margin-bottom: 0; }
+
+.inc-list li svg {
+  color: var(--color-success);
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Detail Booking Panel */
+.details-booking-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-panel-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.booking-panel-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.booking-panel-val {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.booking-panel-input {
+  margin-bottom: 16px;
+}
+
+.booking-panel-input label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.booking-panel-input select, .booking-panel-input input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Luxury Addon Options */
+.addon-options {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+  margin-bottom: 24px;
+}
+
+.addon-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.addon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.addon-card:hover {
+  border-color: var(--color-accent);
+}
+
+.addon-card.selected {
+  border-color: var(--color-accent);
+  background: rgba(249, 115, 22, 0.03);
+}
+
+.addon-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.addon-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--text-white);
+  transition: var(--transition-fast);
+}
+.addon-card.selected .addon-checkbox {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.addon-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.addon-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.addon-card.selected .addon-price {
+  color: var(--color-accent);
+}
+
+.btn-book-now {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CHECKOUT & DASHBOARD MODALS
+   ========================================================= */
+.checkout-modal-content {
+  max-width: 500px;
+}
+
+.checkout-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.checkout-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.checkout-summary {
+  padding: 20px 24px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+.summary-row:last-child { margin-bottom: 0; }
+.summary-row.total {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.checkout-body {
+  padding: 24px;
+}
+
+/* Bookings Dashboard Modal */
+.dashboard-modal-content {
+  max-width: 760px;
+}
+
+.dashboard-header {
+  padding: 28px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.dashboard-body {
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.bookings-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.bookings-table th {
+  padding: 12px 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.bookings-table td {
+  padding: 16px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.bookings-table tr:hover td {
+  background: var(--bg-secondary);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-badge.active {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+}
+.status-badge.cancelled {
+  background: rgba(239, 44, 44, 0.1);
+  color: var(--color-error);
+}
+
+.action-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-table {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.btn-table-print {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.btn-table-print:hover {
+  background: var(--color-accent);
+  color: var(--text-white);
+  border-color: var(--color-accent);
+}
+
+.btn-table-cancel {
+  background: rgba(239, 44, 44, 0.08);
+  color: var(--color-error);
+}
+.btn-table-cancel:hover {
+  background: var(--color-error);
+  color: var(--text-white);
+}
+
+/* =========================================================
+   BOARDING PASS TICKET COMPONENT
+   ========================================================= */
+.ticket-modal-content {
+  max-width: 600px;
+  background: transparent;
+  border: none;
+}
+
+.boarding-pass {
+  background: radial-gradient(circle at 100% 50%, transparent 10px, #ffffff 10px),
+              radial-gradient(circle at 0% 50%, transparent 10px, #ffffff 10px);
+  background-position: left, right;
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 30px rgba(0,0,0,0.25));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: #0f172a;
+}
+[data-theme="dark"] .boarding-pass {
+  background: radial-gradient(circle at 100% 50%, transparent 10px, #162035 10px),
+              radial-gradient(circle at 0% 50%, transparent 10px, #162035 10px);
+  background-position: left, right;
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+}
+
+.pass-header {
+  background: var(--color-primary);
+  color: var(--text-white);
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pass-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.pass-heading {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.pass-body {
+  padding: 30px;
+}
+
+.pass-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pass-airport {
+  display: flex;
+  flex-direction: column;
+}
+
+.pass-airport-code {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pass-airport-name {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.pass-route-plane {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.pass-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1.5px dashed var(--border-color);
+  padding-bottom: 24px;
+}
+
+.pass-detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.pass-detail-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pass-detail-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.pass-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pass-qrcode-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pass-qrcode-img {
+  width: 90px;
+  height: 90px;
+  border: 1px solid var(--border-color);
+  background: white;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.pass-barcode-num {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pass-disclaimer {
+  max-width: 280px;
+}
+
+.pass-disclaimer h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pass-disclaimer p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (EXPLORER)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .explorer-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-sidebar {
+    position: static;
+  }
+  .destinations-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 28px;
+  }
+  .details-banner {
+    height: 200px;
+  }
+  .details-banner-overlay {
+    padding: 20px;
+  }
+  .details-name {
+    font-size: 1.7rem;
+  }
+  .pass-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pass-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+  .pass-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

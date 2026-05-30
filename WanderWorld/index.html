@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderWorld – Curated Unforgettable Journeys</title>
+  <meta name="description" content="Discover premium travel destinations, custom-built holiday packages, and seamless travel booking options worldwide with WanderWorld." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
+  
+
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="active-link">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <a href="destinations.html" class="btn nav-cta-btn">Book Now</a>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="active-link">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-nav-footer">
+      <a href="destinations.html" class="btn btn-primary" style="text-align:center;">Explore Tours</a>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <span>🌍</span> &nbsp; Voted #1 Travel Agency for <span>2026</span>
+        </div>
+        
+        <h1 class="hero-title reveal">
+          Crafting Journeys<br>
+          That Inspire <em>Wanderlust</em>
+        </h1>
+        
+        <p class="hero-sub reveal">
+          From secluded white sand beaches to towering snow-capped mountain peaks — we architect tailormade itineraries that turn travel dreams into lifelong memories.
+        </p>
+        
+        <div class="hero-actions reveal">
+          <a href="destinations.html" class="btn btn-primary">
+            <i data-lucide="compass"></i> Explore Tours
+          </a>
+          <a href="gallery.html" class="btn-hero-ghost">
+            <div class="play-icon">
+              <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+            Watch Experience
+          </a>
+        </div>
+
+        <!-- Search Bar Form -->
+        <form id="heroSearchForm" class="hero-search-form reveal">
+          <div class="hero-search glass-panel">
+            <div class="search-field">
+              <label><i data-lucide="map-pin" style="width:12px;"></i> Destination</label>
+              <input type="text" placeholder="Where would you like to go?" required />
+            </div>
+            
+            <div class="search-divider"></div>
+            
+            <div class="search-field">
+              <label><i data-lucide="calendar" style="width:12px;"></i> Check In</label>
+              <input type="date" required />
+            </div>
+            
+            <div class="search-divider"></div>
+            
+            <div class="search-field">
+              <label><i data-lucide="users" style="width:12px;"></i> Travelers</label>
+              <select>
+                <option value="1">1 Person</option>
+                <option value="2" selected>2 People</option>
+                <option value="family">Family (3-5)</option>
+                <option value="group">Large Group (6+)</option>
+              </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-search">
+              <i data-lucide="search"></i> Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Stats -->
+  <div class="hero-stats-wrap">
+    <div class="container">
+      <div class="hero-stats glass-panel">
+        <div class="stat-card">
+          <div class="stat-num" data-count="240" data-suffix="+">0+</div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="62000" data-suffix="+">0+</div>
+          <div class="stat-label">Happy Explorers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="15" data-suffix="+">0+</div>
+          <div class="stat-label">Years of Travel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       POPULAR DESTINATIONS
+       ========================================== -->
+  <section id="destinations">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="section-label">Featured Escapes</span>
+        <h2 class="section-title">Popular Destinations</h2>
+        <p class="section-sub">
+          Hand-picked packages designed to showcase the very best each region has to offer. Click to browse our entire portfolio.
+        </p>
+      </div>
+
+      <div class="dest-grid">
+        
+        <!-- Paris -->
+        <div class="dest-card reveal" onclick="window.location.href='destinations.html?dest=paris'">
+          <div class="dest-badge">Best Seller</div>
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&q=80" alt="Eiffel Tower, Paris" loading="lazy" />
+          </div>
+          <div class="dest-info">
+            <span class="dest-country">France</span>
+            <h3 class="dest-name">Paris Romantique</h3>
+            <div class="dest-meta">
+              <span class="dest-price">Starting from <strong>$899</strong></span>
+              <span class="dest-rating"><i data-lucide="star" style="width:14px; fill:currentColor;"></i> 4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dubai -->
+        <div class="dest-card reveal" onclick="window.location.href='destinations.html?dest=dubai'">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&q=80" alt="Downtown skyline, Dubai" loading="lazy" />
+          </div>
+          <div class="dest-info">
+            <span class="dest-country">United Arab Emirates</span>
+            <h3 class="dest-name">Modern Oasis Dubai</h3>
+            <div class="dest-meta">
+              <span class="dest-price">Starting from <strong>$749</strong></span>
+              <span class="dest-rating"><i data-lucide="star" style="width:14px; fill:currentColor;"></i> 4.8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bali -->
+        <div class="dest-card reveal" onclick="window.location.href='destinations.html?dest=bali'">
+          <div class="dest-badge">Trending</div>
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=80" alt="Ocean temple, Bali" loading="lazy" />
+          </div>
+          <div class="dest-info">
+            <span class="dest-country">Indonesia</span>
+            <h3 class="dest-name">Tropical Bali Getaway</h3>
+            <div class="dest-meta">
+              <span class="dest-price">Starting from <strong>$649</strong></span>
+              <span class="dest-rating"><i data-lucide="star" style="width:14px; fill:currentColor;"></i> 4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skardu -->
+        <div class="dest-card reveal" onclick="window.location.href='destinations.html?dest=skardu'">
+          <div class="dest-badge">Hidden Gem</div>
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=900&q=80" alt="Kachura Lake, Skardu" loading="lazy" />
+          </div>
+          <div class="dest-info">
+            <span class="dest-country">Pakistan</span>
+            <h3 class="dest-name">Mighty Skardu Valleys</h3>
+            <div class="dest-meta">
+              <span class="dest-price">Starting from <strong>$399</strong></span>
+              <span class="dest-rating"><i data-lucide="star" style="width:14px; fill:currentColor;"></i> 4.7</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div style="text-align: center; margin-top: 50px;" class="reveal">
+        <a href="destinations.html" class="btn btn-outline">
+          View All Destinations <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOUR PACKAGES SECTION
+       ========================================== -->
+  <section id="packages">
+    <div class="container">
+      <div class="packages-top reveal">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-label">Select Your Style</span>
+          <h2 class="section-title">Tour Packages</h2>
+          <p class="section-sub">
+            Tailor-made itineraries configured for the perfect balance of discovery, relaxation, and luxury.
+          </p>
+        </div>
+        
+        <!-- Pricing Toggle Switch -->
+        <div class="price-toggle-container">
+          <span id="toggleLabelStd" class="price-toggle-label active">Standard Package</span>
+          <div id="priceToggle" class="toggle-switch" aria-label="Toggle Luxury packages">
+            <div class="toggle-knob"></div>
+          </div>
+          <span id="toggleLabelLux" class="price-toggle-label">Luxury Plus</span>
+        </div>
+      </div>
+
+      <div class="pkg-grid">
+
+        <!-- Family Tour -->
+        <div class="pkg-card reveal">
+          <div class="pkg-icon"><i data-lucide="users" style="color:var(--color-accent)"></i></div>
+          <h3 class="pkg-name">Family Journey</h3>
+          <p class="pkg-desc">Thoughtfully designed slow-travel options geared towards making memories for all generations.</p>
+          <div class="pkg-pricing">
+            <div class="pkg-price-wrap">
+              <span class="pkg-price" data-pkg="family">$1,299</span>
+              <span class="pkg-per">/ person</span>
+            </div>
+            <span class="pkg-per" style="display:block; margin-top:4px;">7 Nights · Accommodation Included</span>
+          </div>
+          <ul class="pkg-features">
+            <li><i data-lucide="check-circle-2"></i> Multi-room Suite Upgrade</li>
+            <li><i data-lucide="check-circle-2"></i> All Kid-Friendly Meals</li>
+            <li><i data-lucide="check-circle-2"></i> Private Airport Shuttles</li>
+            <li><i data-lucide="check-circle-2"></i> Selected Sightseeing Passes</li>
+          </ul>
+          <a href="destinations.html" class="btn btn-pkg">Explore Details</a>
+        </div>
+
+        <!-- Honeymoon Pack – Featured -->
+        <div class="pkg-card featured reveal">
+          <div class="pkg-badge">Romantic Favorite</div>
+          <div class="pkg-icon"><i data-lucide="heart" style="color:var(--color-accent)"></i></div>
+          <h3 class="pkg-name">Honeymoon Special</h3>
+          <p class="pkg-desc">Secluded villas, sunset dining, and customized wellness treatments built for romantic bliss.</p>
+          <div class="pkg-pricing">
+            <div class="pkg-price-wrap">
+              <span class="pkg-price" data-pkg="honeymoon" style="color:#ffffff">$2,499</span>
+              <span class="pkg-per" style="color:rgba(255,255,255,0.8)">/ couple</span>
+            </div>
+            <span class="pkg-per" style="display:block; margin-top:4px; color:rgba(255,255,255,0.8)">10 Nights · Ultra Luxury Stay</span>
+          </div>
+          <ul class="pkg-features">
+            <li><i data-lucide="check-circle-2"></i> Overwater Private Villa</li>
+            <li><i data-lucide="check-circle-2"></i> Romantic Candlelit Dinners</li>
+            <li><i data-lucide="check-circle-2"></i> Premium SPA Therapies</li>
+            <li><i data-lucide="check-circle-2"></i> Personal Holiday Butler</li>
+          </ul>
+          <a href="destinations.html" class="btn btn-pkg">Explore Details</a>
+        </div>
+
+        <!-- Adventure Trip -->
+        <div class="pkg-card reveal">
+          <div class="pkg-icon"><i data-lucide="mountain" style="color:var(--color-accent)"></i></div>
+          <h3 class="pkg-name">Adventure Quest</h3>
+          <p class="pkg-desc">High-altitude hiking, whitewater rafting, and off-grid exploration for adrenaline seekers.</p>
+          <div class="pkg-pricing">
+            <div class="pkg-price-wrap">
+              <span class="pkg-price" data-pkg="adventure">$999</span>
+              <span class="pkg-per">/ person</span>
+            </div>
+            <span class="pkg-per" style="display:block; margin-top:4px;">8 Nights · Gear & Guides Included</span>
+          </div>
+          <ul class="pkg-features">
+            <li><i data-lucide="check-circle-2"></i> Certified Alpine Guides</li>
+            <li><i data-lucide="check-circle-2"></i> High-End Safety Gear</li>
+            <li><i data-lucide="check-circle-2"></i> Wilderness Glamping</li>
+            <li><i data-lucide="check-circle-2"></i> Emergency Rescue Cover</li>
+          </ul>
+          <a href="destinations.html" class="btn btn-pkg">Explore Details</a>
+        </div>
+
+        <!-- Budget Tour -->
+        <div class="pkg-card reveal">
+          <div class="pkg-icon"><i data-lucide="wallet" style="color:var(--color-accent)"></i></div>
+          <h3 class="pkg-name">Budget Explorer</h3>
+          <p class="pkg-desc">Smart packing, boutique hostels, and community-guided tours for economic travel.</p>
+          <div class="pkg-pricing">
+            <div class="pkg-price-wrap">
+              <span class="pkg-price" data-pkg="budget">$499</span>
+              <span class="pkg-per">/ person</span>
+            </div>
+            <span class="pkg-per" style="display:block; margin-top:4px;">5 Nights · Group Experiences</span>
+          </div>
+          <ul class="pkg-features">
+            <li><i data-lucide="check-circle-2"></i> Handpicked Hostel Stays</li>
+            <li><i data-lucide="check-circle-2"></i> Continental Breakfast</li>
+            <li><i data-lucide="check-circle-2"></i> Intercity Transit Tickets</li>
+            <li><i data-lucide="check-circle-2"></i> Group City Walking Tour</li>
+          </ul>
+          <a href="destinations.html" class="btn btn-pkg">Explore Details</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       WHY CHOOSE US SECTION
+       ========================================== -->
+  <section id="why">
+    <div class="container">
+      <div class="why-layout">
+        
+        <!-- Interactive Stack Images -->
+        <div class="why-image-stack reveal-left">
+          <div class="why-img-main">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=80" alt="Friends traveling in desert" loading="lazy" />
+          </div>
+          
+          <div class="why-img-badge glass-panel">
+            <div class="badge-icon">🏆</div>
+            <div>
+              <div class="badge-num" data-count="18" data-suffix="+">0+</div>
+              <span class="badge-text">National Awards</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Content -->
+        <div class="reveal-right">
+          <span class="section-label">Why WanderWorld</span>
+          <h2 class="section-title">We Deliver The <span>Perfect Escape</span></h2>
+          <p class="section-sub">
+            Booking travel shouldn't be stressful. We handle every logistical detail so you can focus entirely on enjoying your destination.
+          </p>
+
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="feat-icon orange"><i data-lucide="shield-check"></i></div>
+              <div>
+                <h4 class="feat-title">Direct-to-Partner Pricing</h4>
+                <p class="feat-desc">By skipping corporate booking agencies, we contract directly with hotels to guarantee the lowest rates.</p>
+              </div>
+            </div>
+            
+            <div class="why-feature">
+              <div class="feat-icon blue"><i data-lucide="map"></i></div>
+              <div>
+                <h4 class="feat-title">Vetted Passionate Local Guides</h4>
+                <p class="feat-desc">Our certified local guides aren't reading from a script — they show you secret spots tourists never see.</p>
+              </div>
+            </div>
+            
+            <div class="why-feature">
+              <div class="feat-icon green"><i data-lucide="heart-handshake"></i></div>
+              <div>
+                <h4 class="feat-title">24/7 Global Support Ring</h4>
+                <p class="feat-desc">Whether you have an emergency flight change or just need dining recommendations, we're a WhatsApp tap away.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TRAVEL GALLERY (SLIDER)
+       ========================================== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div>
+          <span class="section-label">Captured Moments</span>
+          <h2 class="section-title">WanderWorld Gallery</h2>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="galleryPrev" aria-label="Previous slide">&#8592;</button>
+          <button class="slider-btn" id="galleryNext" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="gallery-track-wrap reveal">
+        <div class="gallery-track" id="galleryTrack">
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80" alt="Swiss Alps Hiking" loading="lazy" />
+            <div class="gallery-overlay"><span>Zermatt, Switzerland</span></div>
+          </div>
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80" alt="Maldives Sandbar" loading="lazy" />
+            <div class="gallery-overlay"><span>Maafushi Reefs, Maldives</span></div>
+          </div>
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80" alt="Buddhist Temple Kyoto" loading="lazy" />
+            <div class="gallery-overlay"><span>Kyoto Temples, Japan</span></div>
+          </div>
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800&q=80" alt="Venice Canals Gondola" loading="lazy" />
+            <div class="gallery-overlay"><span>Gondola rides, Italy</span></div>
+          </div>
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=800&q=80" alt="Kenya Wildlife Safari" loading="lazy" />
+            <div class="gallery-overlay"><span>Maasai Mara, Kenya</span></div>
+          </div>
+          
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&q=80" alt="New York Skyline" loading="lazy" />
+            <div class="gallery-overlay"><span>Manhattan, New York</span></div>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="gallery-dots reveal" id="galleryDots"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TESTIMONIALS SECTION
+       ========================================== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="section-label">Traveler Stories</span>
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-sub">
+          We pride ourselves on offering unforgettable experiences. Read reviews from explorers who recently traveled with us.
+        </p>
+      </div>
+
+      <div class="testi-grid">
+        
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+          </div>
+          <p class="testi-text">
+            "The Bali Honeymoon package was absolutely flawless. From our private pool villa check-in to our flower petals bath, every arrangement felt tailored for us. We'll definitely book again!"
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Mitchell" loading="lazy" />
+            <div>
+              <div class="testi-name">Sarah Mitchell</div>
+              <div class="testi-trip">✈️ Bali Honeymoon Getaway</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+          </div>
+          <p class="testi-text">
+            "Trekking through Skardu was a bucket list dream. Our local guide Ahmed felt like family by the end. He knew the best camera spots and organized all cold-weather mountain gear seamlessly."
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Julian Chen" loading="lazy" />
+            <div>
+              <div class="testi-name">Julian Chen</div>
+              <div class="testi-trip">🏔️ Skardu Adventure Trip</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+            <i data-lucide="star" style="width:14px; fill:currentColor;"></i>
+          </div>
+          <p class="testi-text">
+            "Organizing a family trip of 8 can be chaotic, but WanderWorld made it easy. They booked a private coaster and arranged child-friendly restaurants in Paris. 10/10 service!"
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ananya Nair" loading="lazy" />
+            <div>
+              <div class="testi-name">Ananya Nair</div>
+              <div class="testi-trip">🗼 Paris Family Journey</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT SECTION
+       ========================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        
+        <!-- Quick Cards Info -->
+        <div class="reveal-left">
+          <span class="section-label">Connect With Us</span>
+          <h2 class="section-title">Ready To Plan Your <span>Next Voyage?</span></h2>
+          <p class="section-sub">
+            Fill out the request form, or reach out directly to speak with one of our certified travel planners.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-card-icon"><i data-lucide="mail"></i></div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Send Email</span>
+                <span class="contact-card-val">hello@wanderworld.travel</span>
+              </div>
+            </div>
+            
+            <div class="contact-card">
+              <div class="contact-card-icon"><i data-lucide="phone-call"></i></div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Talk To Us</span>
+                <span class="contact-card-val">+1 (800) 456-7890</span>
+              </div>
+            </div>
+            
+            <div class="contact-card">
+              <div class="contact-card-icon"><i data-lucide="map-pin"></i></div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Headquarters</span>
+                <span class="contact-card-val">San Francisco, California</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <span>Find us on:</span>
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Custom Request Form -->
+        <div class="contact-form-wrap reveal-right">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="Enter first name" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Enter last name" required />
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="email@example.com" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="destination">Target Destination</label>
+              <select id="destination">
+                <option value="">Select a region...</option>
+                <option value="paris">Paris, France</option>
+                <option value="dubai">Dubai, UAE</option>
+                <option value="bali">Bali, Indonesia</option>
+                <option value="skardu">Skardu, Pakistan</option>
+                <option value="others">Other Destination</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Dream Trip Concept</label>
+              <textarea id="message" placeholder="Provide details like expected travel dates, travelers count, preferences or dietary constraints..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary form-submit">
+              Send Trip Request &nbsp; <i data-lucide="send" style="width:16px;"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       FLOATING AI CHATBOT ASSISTANT
+       ========================================== -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages will load dynamically via global.js -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="home.js" defer></script>
+
+</body>
+</html>

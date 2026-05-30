@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us &amp; Custom Trip Planner – WanderWorld</title>
+  <meta name="description" content="Get in touch with WanderWorld support planners. Plan your dream trip with our interactive multi-step itinerary builder." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="contact.css" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html" class="active-link">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <a href="destinations.html" class="btn nav-cta-btn">Book Now</a>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html" class="active-link">Contact</a>
+    <div class="mobile-nav-footer">
+      <a href="destinations.html" class="btn btn-primary" style="text-align:center;">Explore Tours</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 100px;">
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-label">Connect With Us</span>
+          <h1 class="section-title">We Architect Your Escape</h1>
+          <p class="section-sub">
+            Have questions about our custom holiday packages or cancellation details? Speak with our travel experts, or customize your dream voyage below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="contact-main-sec">
+      <div class="container">
+        <div class="contact-main-layout">
+          
+          <!-- Left Column: Support Channels & Accordion FAQ -->
+          <div class="contact-info-column reveal-left">
+            
+            <!-- Contact Cards -->
+            <div class="contact-cards-grid">
+              
+              <div class="contact-detail-card glass-panel">
+                <div class="card-icon"><i data-lucide="phone"></i></div>
+                <div>
+                  <h4>Speak Directly</h4>
+                  <p>+1 (800) 456-7890</p>
+                  <span>Mon-Fri · 9:00 AM - 6:00 PM PST</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-card glass-panel">
+                <div class="card-icon"><i data-lucide="mail"></i></div>
+                <div>
+                  <h4>Electronic Support</h4>
+                  <p>hello@wanderworld.travel</p>
+                  <span>Replies within 4 business hours</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-card glass-panel">
+                <div class="card-icon"><i data-lucide="map-pin"></i></div>
+                <div>
+                  <h4>Main Headquarters</h4>
+                  <p>548 Market St, Suite 482</p>
+                  <span>San Francisco, California</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Animated FAQ Accordions -->
+            <div class="faq-accordion-wrap">
+              <h3>Frequently Asked Questions</h3>
+              
+              <div class="accordion-list">
+                
+                <!-- FAQ Item 1 -->
+                <div class="accordion-item glass-panel">
+                  <button class="accordion-header">
+                    <span>Can I cancel or reschedule my tour packages?</span>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                  </button>
+                  <div class="accordion-body">
+                    <p>Yes! We offer 100% free cancellations and rescheduling up to 72 hours prior to your scheduled departure date. Simply request cancellations in your Bookings Dashboard or message support.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="accordion-item glass-panel">
+                  <button class="accordion-header">
+                    <span>What is included in the Luxury Plus tier packages?</span>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                  </button>
+                  <div class="accordion-body">
+                    <p>Luxury Plus packages offer the absolute peak of comfort: 5★ overwater villas or premium suites, private chauffeured SUV transfers, all gourmet dining experiences (including fine-dining partner deals), skip-the-line VIP tickets, and a dedicated 24/7 personal travel butler.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="accordion-item glass-panel">
+                  <button class="accordion-header">
+                    <span>Do you book flight tickets along with hotel tours?</span>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                  </button>
+                  <div class="accordion-body">
+                    <p>Yes. Flight bookings are optional upgrades in all base packages. When checking out or customizing, simply tick the "Include Roundtrip Flights" box, and we will contract directly with premium carriers to bundle your tickets.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="accordion-item glass-panel">
+                  <button class="accordion-header">
+                    <span>Can you build a custom trip to non-listed spots?</span>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                  </button>
+                  <div class="accordion-body">
+                    <p>Absolutely! Our local planners specialize in custom itinerary design. Fill out our Trip Planner on this page, specify your target regions in the details input box, and we'll draft a bespoke itinerary within 24 hours.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Premium Multi-step Interactive Form -->
+          <div class="planner-form-column reveal-right">
+            <div class="planner-form-container glass-panel">
+              
+              <!-- Form Header & Progress Indicators -->
+              <div class="planner-form-header">
+                <h2>Interactive Trip Planner</h2>
+                <p>Configure your trip style, dates, and budget live.</p>
+                
+                <div class="progress-bar-wrap">
+                  <div class="progress-steps">
+                    <div class="step-num active" data-step="1">1</div>
+                    <div class="step-line"></div>
+                    <div class="step-num" data-step="2">2</div>
+                    <div class="step-line"></div>
+                    <div class="step-num" data-step="3">3</div>
+                  </div>
+                  <div class="progress-labels">
+                    <span>Base Details</span>
+                    <span>Style &amp; Date</span>
+                    <span>Budget &amp; Submit</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Planner Form -->
+              <form id="plannerForm" onsubmit="event.preventDefault(); submitPlannerForm();">
+                
+                <!-- STEP 1: Base Details -->
+                <div class="form-step-section active" data-step="1">
+                  
+                  <div class="form-group">
+                    <label for="pDestination">Where would you like to travel?</label>
+                    <select id="pDestination" required>
+                      <option value="">Choose a region...</option>
+                      <option value="paris" data-base="899">Paris Romantique ($899 base)</option>
+                      <option value="dubai" data-base="749">Modern Oasis Dubai ($749 base)</option>
+                      <option value="bali" data-base="649">Tropical Bali Getaway ($649 base)</option>
+                      <option value="skardu" data-base="399">Mighty Skardu Valleys ($399 base)</option>
+                      <option value="custom" data-base="599">Other Custom Spot ($599 base)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pTravelers">Number of Travelers</label>
+                    <select id="pTravelers" required>
+                      <option value="1">1 Explorer</option>
+                      <option value="2" selected>2 Explorers</option>
+                      <option value="3">3 Explorers</option>
+                      <option value="4">4 Explorers</option>
+                      <option value="family">Family Group (5+)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pQuality">Select Package Level</label>
+                    <div class="level-radio-grid">
+                      <label class="level-radio-card">
+                        <input type="radio" name="pQuality" value="standard" checked />
+                        <div class="radio-card-content">
+                          <strong>Standard Base</strong>
+                          <span>Vetted 3★-4★ accommodations, standard travel</span>
+                        </div>
+                      </label>
+                      
+                      <label class="level-radio-card">
+                        <input type="radio" name="pQuality" value="luxury" />
+                        <div class="radio-card-content">
+                          <strong>Luxury Plus</strong>
+                          <span>5★ Private villas, dedicated butler, private chauffeur</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="step-nav-actions">
+                    <button type="button" class="btn btn-primary btn-next-step">Next Step &nbsp; <i data-lucide="arrow-right"></i></button>
+                  </div>
+
+                </div>
+
+                <!-- STEP 2: Style & Date -->
+                <div class="form-step-section" data-step="2">
+                  
+                  <div class="form-group">
+                    <label for="pDepartureDate">Expected Departure Date</label>
+                    <input type="date" id="pDepartureDate" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pDuration">Length of Holiday</label>
+                    <select id="pDuration" required>
+                      <option value="5">5 Nights Exploration</option>
+                      <option value="7" selected>7 Nights Standard</option>
+                      <option value="10">10 Nights Extended</option>
+                      <option value="14">14 Nights Ultimate Retreat</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Preferred Travel Environment (Select all that apply)</label>
+                    <div class="checkbox-grid">
+                      <label class="checkbox-item">
+                        <input type="checkbox" name="pStyle" value="adventure" />
+                        <span>Hiking &amp; Adventure</span>
+                      </label>
+                      <label class="checkbox-item">
+                        <input type="checkbox" name="pStyle" value="relaxing" checked />
+                        <span>Relaxing Beaches</span>
+                      </label>
+                      <label class="checkbox-item">
+                        <input type="checkbox" name="pStyle" value="cultural" />
+                        <span>Historical &amp; Cultural</span>
+                      </label>
+                      <label class="checkbox-item">
+                        <input type="checkbox" name="pStyle" value="shopping" />
+                        <span>Cities &amp; Nightlife</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="step-nav-actions">
+                    <button type="button" class="btn btn-ghost btn-prev-step"><i data-lucide="arrow-left"></i> &nbsp; Back</button>
+                    <button type="button" class="btn btn-primary btn-next-step">Next Step &nbsp; <i data-lucide="arrow-right"></i></button>
+                  </div>
+
+                </div>
+
+                <!-- STEP 3: Budget & Submit -->
+                <div class="form-step-section" data-step="3">
+                  
+                  <!-- Interactive Budget Slider -->
+                  <div class="form-group">
+                    <label for="pBudget">Maximum Budget (per traveler)</label>
+                    <div class="slider-box">
+                      <input type="range" id="pBudget" min="300" max="5000" step="100" value="2500" />
+                      <div class="slider-values">
+                        <span>Min: $300</span>
+                        <strong id="pBudgetValue">$2,500</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pName">Your Full Name</label>
+                    <input type="text" id="pName" placeholder="E.g. Julian Chen" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pEmail">Email Address</label>
+                    <input type="email" id="pEmail" placeholder="julian@example.com" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pNotes">Special Notes or Diet Constraints (Optional)</label>
+                    <textarea id="pNotes" placeholder="E.g., vegetarian meals, wheelchair accessible transfers, private flight bookings..."></textarea>
+                  </div>
+
+                  <div class="step-nav-actions">
+                    <button type="button" class="btn btn-ghost btn-prev-step"><i data-lucide="arrow-left"></i> &nbsp; Back</button>
+                    <button type="submit" class="btn btn-primary btn-submit-planner">Generate Proposal &nbsp; <i data-lucide="sparkles"></i></button>
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Network Map & Office coordinate listings -->
+    <section class="locations-sec">
+      <div class="container">
+        
+        <div class="section-header centered reveal">
+          <span class="section-label">Global Presence</span>
+          <h2 class="section-title">WanderWorld Global Offices</h2>
+          <p class="section-sub">
+            Our local planners coordinate with global partner hotels out of five key logistics hubs.
+          </p>
+        </div>
+
+        <div class="locations-layout">
+          
+          <!-- Styled Map Overlay mockup -->
+          <div class="map-mockup glass-panel reveal-left" id="mapContainer">
+            <div class="map-bg"></div>
+            <!-- Pulsing Pins -->
+            <div class="map-pin pin-sf active" data-office="sf" style="top: 35%; left: 15%;"><span class="pulse"></span></div>
+            <div class="map-pin pin-london" data-office="london" style="top: 25%; left: 45%;"><span class="pulse"></span></div>
+            <div class="map-pin pin-dubai" data-office="dubai" style="top: 45%; left: 62%;"><span class="pulse"></span></div>
+            <div class="map-pin pin-tokyo" data-office="tokyo" style="top: 38%; left: 88%;"><span class="pulse"></span></div>
+            <div class="map-pin pin-gilgit" data-office="gilgit" style="top: 40%; left: 68%;"><span class="pulse"></span></div>
+            
+            <div class="map-tooltip" id="mapTooltip">San Francisco Office (HQ)</div>
+          </div>
+
+          <!-- Offices Cards List -->
+          <div class="offices-grid reveal-right">
+            
+            <!-- Office 1 -->
+            <div class="office-card glass-panel active" data-office="sf">
+              <h4>San Francisco HQ</h4>
+              <p><i data-lucide="map-pin"></i> 548 Market St, Suite 482, SF, CA</p>
+              <p><i data-lucide="clock"></i> 9:00 AM - 6:00 PM PST</p>
+              <p><i data-lucide="phone"></i> +1 (800) 456-7890</p>
+            </div>
+
+            <!-- Office 2 -->
+            <div class="office-card glass-panel" data-office="london">
+              <h4>London Office</h4>
+              <p><i data-lucide="map-pin"></i> 24 Old Broad St, London EC2N 1HQ</p>
+              <p><i data-lucide="clock"></i> 8:00 AM - 5:00 PM GMT</p>
+              <p><i data-lucide="phone"></i> +44 (20) 7946 0958</p>
+            </div>
+
+            <!-- Office 3 -->
+            <div class="office-card glass-panel" data-office="dubai">
+              <h4>Dubai Logistics Office</h4>
+              <p><i data-lucide="map-pin"></i> Marina Plaza, Level 26, Dubai Marina</p>
+              <p><i data-lucide="clock"></i> 9:00 AM - 6:00 PM GST</p>
+              <p><i data-lucide="phone"></i> +971 (4) 456 7890</p>
+            </div>
+
+            <!-- Office 4 -->
+            <div class="office-card glass-panel" data-office="tokyo">
+              <h4>Tokyo Branch Office</h4>
+              <p><i data-lucide="map-pin"></i> Shibuya Scramble Square, Shibuya, Tokyo</p>
+              <p><i data-lucide="clock"></i> 9:00 AM - 6:00 PM JST</p>
+              <p><i data-lucide="phone"></i> +81 (3) 5555 0192</p>
+            </div>
+
+            <!-- Office 5 -->
+            <div class="office-card glass-panel" data-office="gilgit">
+              <h4>Gilgit-Baltistan Hub</h4>
+              <p><i data-lucide="map-pin"></i> Jinnah Road, Gilgit, Pakistan</p>
+              <p><i data-lucide="clock"></i> 8:00 AM - 5:00 PM PKT</p>
+              <p><i data-lucide="phone"></i> +92 (5811) 456789</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MODAL: TRIP PROPOSAL SUCCESS DETAILS
+       ========================================== -->
+  <div id="proposalSuccessModal" class="modal-overlay">
+    <div class="modal-content proposal-success-content">
+      <button class="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
+      <div class="success-icon"><i data-lucide="check-circle" style="width:48px; height:48px; color:var(--color-success)"></i></div>
+      <h2>Travel Proposal Drafted!</h2>
+      <p>Thank you for submitting your trip configurations. We have simulated and drafted a booking proposal voucher based on your parameters.</p>
+      
+      <div class="proposal-ticket glass-panel">
+        <div class="prop-row">
+          <span>Proposal ID:</span>
+          <strong id="propIdText" style="color:var(--color-accent)">WW-PR-90183</strong>
+        </div>
+        <div class="prop-row">
+          <span>Lead Passenger:</span>
+          <strong id="propNameText">Julian Chen</strong>
+        </div>
+        <div class="prop-row">
+          <span>Destination:</span>
+          <strong id="propDestText">Tropical Bali Getaway</strong>
+        </div>
+        <div class="prop-row">
+          <span>Departure Date:</span>
+          <strong id="propDateText">2026-06-15</strong>
+        </div>
+        <div class="prop-row">
+          <span>Travelers count:</span>
+          <strong id="propGuestsText">2 Travelers (Luxury Plus)</strong>
+        </div>
+        <div class="prop-row total">
+          <span>Estimated Total Cost:</span>
+          <strong id="propCostText">$1,598</strong>
+        </div>
+      </div>
+      
+      <p style="font-size:0.8rem; color:var(--text-muted);">
+        A simulated copy of this trip draft has been recorded in your local browser dashboard. One of our destination managers will reach out to you within 24 hours.
+      </p>
+      <div style="text-align:center; margin-top:20px;">
+        <button onclick="document.getElementById('proposalSuccessModal').classList.remove('open')" class="btn btn-primary">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages loaded dynamically -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="contact.js" defer></script>
+
+</body>
+</html>

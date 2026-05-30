@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveler Reviews &amp; Stories – WanderWorld</title>
+  <meta name="description" content="Read real stories, testimonials, and verified traveler feedback. Write your own review about WanderWorld itineraries." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="reviews.css" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <i data-lucide="plane" class="nav-logo-icon"></i>
+        Wander<span>World</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html" class="active-link">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <a href="destinations.html" class="btn nav-cta-btn">Book Now</a>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html" class="active-link">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-nav-footer">
+      <a href="destinations.html" class="btn btn-primary" style="text-align:center;">Explore Tours</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 100px;">
+    <!-- Reviews Hero Header -->
+    <section class="reviews-hero">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-label">Traveler Stories</span>
+          <h1 class="section-title">Reviews From Our Guests</h1>
+          <p class="section-sub">
+            We measure our success by the smiles and memories of our travelers. Here's what they say about their WanderWorld journeys.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scorecard & Form Layout Section -->
+    <section class="reviews-stats-sec">
+      <div class="container">
+        <div class="stats-layout">
+          
+          <!-- Scorecard card -->
+          <div class="scorecard-wrap glass-panel reveal-left">
+            <span class="scorecard-label">Global Score</span>
+            <div class="score-overall">
+              <span class="score-num">4.9</span>
+              <span class="score-max">/5</span>
+            </div>
+            
+            <div class="score-stars">
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+            </div>
+            
+            <div class="verified-count">Based on 12,450 Verified Bookings</div>
+            
+            <div class="rating-breakdown">
+              <!-- 5 Stars -->
+              <div class="breakdown-row">
+                <span>5 ★</span>
+                <div class="breakdown-bar"><div class="bar-fill" style="width: 92%;"></div></div>
+                <span>92%</span>
+              </div>
+              <!-- 4 Stars -->
+              <div class="breakdown-row">
+                <span>4 ★</span>
+                <div class="breakdown-bar"><div class="bar-fill" style="width: 6%;"></div></div>
+                <span>6%</span>
+              </div>
+              <!-- 3 Stars -->
+              <div class="breakdown-row">
+                <span>3 ★</span>
+                <div class="breakdown-bar"><div class="bar-fill" style="width: 1.5%;"></div></div>
+                <span>1.5%</span>
+              </div>
+              <!-- 2 Stars -->
+              <div class="breakdown-row">
+                <span>2 ★</span>
+                <div class="breakdown-bar"><div class="bar-fill" style="width: 0.5%;"></div></div>
+                <span>0.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Write a Review Form -->
+          <div class="write-review-wrap glass-panel reveal-right">
+            <h2>Share Your Experience</h2>
+            <p>Tell other travelers about your custom holiday itinerary, guides, and hotels.</p>
+            
+            <form id="reviewForm" onsubmit="event.preventDefault(); submitUserReview();">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reviewName">Your Name</label>
+                  <input type="text" id="reviewName" placeholder="E.g. Sarah Jenkins" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="reviewTrip">Target Destination</label>
+                  <select id="reviewTrip" required>
+                    <option value="">Select package/region...</option>
+                    <option value="paris">Paris Romantique</option>
+                    <option value="dubai">Modern Oasis Dubai</option>
+                    <option value="bali">Tropical Bali Getaway</option>
+                    <option value="skardu">Mighty Skardu Valleys</option>
+                    <option value="others">Other Tour</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Interactive Star Picker -->
+              <div class="form-group">
+                <label>Select Rating</label>
+                <div class="star-picker-container" id="starPicker">
+                  <button type="button" class="star-picker-btn" data-star="1" aria-label="1 star"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-picker-btn" data-star="2" aria-label="2 stars"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-picker-btn" data-star="3" aria-label="3 stars"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-picker-btn" data-star="4" aria-label="4 stars"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-picker-btn" data-star="5" aria-label="5 stars"><i data-lucide="star"></i></button>
+                </div>
+                <input type="hidden" id="selectedRating" value="5" required />
+              </div>
+
+              <div class="form-group">
+                <label for="reviewText">Your Story &amp; Details</label>
+                <textarea id="reviewText" placeholder="What were the highlights? How were the hotels and private transfers?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit-review">
+                Submit Verified Review &nbsp; <i data-lucide="check-square" style="width:16px;"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sorting Filters Bar -->
+    <section class="reviews-filter-sec">
+      <div class="container">
+        <div class="reviews-toolbar glass-panel reveal">
+          <div class="toolbar-title">
+            <i data-lucide="message-circle" style="width:20px; color:var(--color-accent);"></i>
+            <span id="reviewsCountText">Showing 6 Verified Reviews</span>
+          </div>
+          
+          <div class="toolbar-filters">
+            <!-- Sort Filter -->
+            <div class="filter-group">
+              <label for="sortReviews"><i data-lucide="arrow-up-down" style="width:12px;"></i> Sort By</label>
+              <select id="sortReviews" onchange="filterAndSortReviews()">
+                <option value="newest" selected>Most Recent</option>
+                <option value="highest">Highest Rating</option>
+                <option value="lowest">Lowest Rating</option>
+              </select>
+            </div>
+            
+            <!-- Destination Filter -->
+            <div class="filter-group">
+              <label for="filterReviews"><i data-lucide="filter" style="width:12px;"></i> Destination</label>
+              <select id="filterReviews" onchange="filterAndSortReviews()">
+                <option value="all" selected>All Packages</option>
+                <option value="paris">Paris Romantique</option>
+                <option value="dubai">Modern Oasis Dubai</option>
+                <option value="bali">Tropical Bali Getaway</option>
+                <option value="skardu">Mighty Skardu Valleys</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Grid -->
+    <section class="reviews-list-sec">
+      <div class="container">
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Dynamic cards rendered via reviews.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i data-lucide="plane" class="nav-logo-icon"></i>
+            Wander<span>World</span>
+          </a>
+          <p class="footer-desc">
+            We architect tailor-made travel itineraries that balance discovery, relaxation, and luxury across 200+ global spots.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width:16px;"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i data-lucide="youtube" style="width:16px;"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery Slides</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Featured Tours</h4>
+          <ul class="footer-links">
+            <li><a href="destinations.html?dest=paris">Paris, France</a></li>
+            <li><a href="destinations.html?dest=dubai">Dubai, UAE</a></li>
+            <li><a href="destinations.html?dest=bali">Bali, Indonesia</a></li>
+            <li><a href="destinations.html?dest=skardu">Skardu, Pakistan</a></li>
+            <li><a href="destinations.html">Browse All</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-heading">Join Newsletter</h4>
+          <p>Get curated travel deals, itineraries and guides delivered to your inbox monthly.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WanderWorld. All rights reserved. Registered Travel Agency.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget -->
+  <div id="chatbot-container">
+    <button id="chatToggle" class="chatbot-btn" aria-label="Open chat assistant">
+      <i data-lucide="message-square"></i>
+      <span class="chatbot-badge"></span>
+    </button>
+    
+    <div id="chatPanel" class="chatbot-panel glass-panel">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>WanderWorld Bot</h4>
+          <span>Online Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close-btn" aria-label="Close chat"><i data-lucide="x" style="width:18px;"></i></button>
+      </div>
+      
+      <div id="chatBody" class="chat-body">
+        <!-- Messages loaded dynamically -->
+      </div>
+      
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about destinations, pricing..." aria-label="Chat input message" />
+        <button id="chatSend" class="chat-send-btn" aria-label="Send message"><i data-lucide="send" style="width:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="global.js" defer></script>
+  <script src="reviews.js" defer></script>
+
+</body>
+</html>
